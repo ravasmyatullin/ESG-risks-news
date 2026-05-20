@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data (large raw files not published due to copyright)
+data/raw/
+data/processed/
+*.parquet
+*.npy
+*.csv.gz
+
+# Credentials / secrets
+*.env
+secrets.json
+
+# Model weights (too large for GitHub)
+*.pt
+*.bin
+*.safetensors
+models/weights/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,9 @@
+task,track,cv_mean,cv_std,bs_ci_lo,bs_ci_hi,best
+esg,Track 0: TF-IDF,0.7085,0.0547,0.666,0.752,False
+esg,Track 1: ESGify_ru 0-shot,0.4301,0.0308,0.394,0.463,False
+esg,Track 2a: ESGify 768-dim,0.7178,0.0331,0.679,0.756,False
+esg,Track 2b: ESGify 48-dim,0.528,0.0173,0.488,0.576,False
+esg,Track 3: RuBERT 8ep,0.7563,0.0226,0.7181,0.7956,True
+sentiment,TF-IDF,0.7068,0.0199,0.663,0.75,True
+sentiment,RuBERT fine-tune,0.4789964518709834,0.0796276991784828,0.4363402462420799,0.5204466110017046,False
+scale,TF-IDF,0.5303366340370227,0.0444820427819834,0.4865589530071946,0.5814613704286912,True

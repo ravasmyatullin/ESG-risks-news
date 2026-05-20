@@ -1,0 +1,47 @@
+seed: 42
+paths:
+  raw_corpus: data/raw/esg_combined_clean_v2.csv
+  labeled: data/raw/ESG_Corp_News_manually_labeled.csv
+  processed_dir: data/processed
+  splits_dir: data/splits
+  results_dir: results
+split:
+  strategy: stratified_holdout_cv
+  test_size: 0.2
+  stratify_by:
+  - esg
+  - sentiment
+  n_cv_folds: 5
+  seed: 42
+models:
+  esgify_ru:
+    hf_id: ai-lab/ESGify_ru
+    revision: c2093a4fd73b55ee62fdcaed72d7538d4ead1e07
+    base_arch: bert
+    num_classes: 48
+    max_length: 512
+    batch_size: 32
+    n_threshold_2stage: 0.9
+    sentiment_threshold: 0.5
+  rubert:
+    hf_id: DeepPavlov/rubert-base-cased
+    max_length: 512
+    batch_size: 16
+    lr: 2.0e-05
+    epochs: 8
+    weight_decay: 0.01
+    warmup_ratio: 0.1
+ner:
+  model: natasha
+  mask_tokens:
+    ORG: '[ORG]'
+    PER: '[PER]'
+    LOC: '[LOC]'
+    DATE: '[DATE]'
+bootstrap:
+  n_iter: 1000
+  ci: 0.95
+best_models:
+  esg: rubert_8ep            # Track 3 (8 ep) — OOF 0.7579, CI [0.718, 0.796], statistically dominates TF-IDF and Track 2a
+  sentiment: tfidf_logreg    # RuBERT failed (OOF 0.48 vs TF-IDF 0.71) — domain mismatch, TF-IDF wins decisively
+  scale: tfidf_logreg        # TF-IDF only model for scale, CV 0.5227

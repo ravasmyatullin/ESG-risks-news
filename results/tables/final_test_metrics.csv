@@ -1,0 +1,4 @@
+task,cv_macro_f1,test_macro_f1,gap_cv_test,bs_ci_lo,bs_ci_hi,overfitting
+sentiment,0.7068,0.6595,0.0473,0.573,0.744,no
+scale,0.5227,0.4984,0.0243,0.402,0.589,no
+esg,0.7579,0.7286,0.0293,0.639,0.805,no
